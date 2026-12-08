@@ -1,0 +1,21 @@
+meta {
+  name: 09c POST class plazas 400
+  type: http
+  seq: 22
+}
+
+post {
+  url: http://localhost:8080/api/v1/classes
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Cross Training",
+    "spots": 60,
+    "date": "2026-12-22",
+    "level": "MEDIUM",
+    "gymId": 6
+  }
+}

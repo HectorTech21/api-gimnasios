@@ -3,6 +3,6 @@ server:
 
 logging:
   level:
-    com.joyfe.library: debug
+    com.joyfe.gyms: debug
   file:
-    name: logs/library-api.log
+    name: logs/api-gimnasios.log

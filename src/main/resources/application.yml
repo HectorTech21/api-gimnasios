@@ -1,31 +1,18 @@
 spring:
   application:
-    name: library-api
+    name: api-gimnasios
   profiles:
     active: dev
   web:
     error:
       include-stacktrace: never   # DevTools la activa en desarrollo: no queremos trazas en las respuestas
 
-library:
-  name: Biblioteca JOYFE
-  memberships:
-    student:
-      max-loans: 3
-      loan-days: 15
-      fine-cents-per-day: 20
-    teacher:
-      max-loans: 5
-      loan-days: 30
-      fine-cents-per-day: 10
-    visitor:
-      max-loans: 1
-      loan-days: 7
-      fine-cents-per-day: 50
-  fines:
-    max-cents: 1000
+# Para que el cuerpo de error muestre el mensaje de la excepción (en español)
+server:
+  error:
+    include-message: always
 
 logging:
   level:
     root: info
-    com.joyfe.library: info
+    com.joyfe.gyms: info

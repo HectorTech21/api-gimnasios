@@ -1,0 +1,20 @@
+meta {
+  name: 03 POST gym 201
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:8080/api/v1/gyms
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Valdemoro Training",
+    "capacity": 90,
+    "type": "BASIC",
+    "open24h": false
+  }
+}

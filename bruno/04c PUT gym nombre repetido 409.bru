@@ -1,0 +1,20 @@
+meta {
+  name: 04c PUT gym nombre repetido 409
+  type: http
+  seq: 8
+}
+
+put {
+  url: http://localhost:8080/api/v1/gyms/6
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Iron Box Parla",
+    "capacity": 110,
+    "type": "CROSSFIT",
+    "open24h": false
+  }
+}

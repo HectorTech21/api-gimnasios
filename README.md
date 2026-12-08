@@ -1,6 +1,6 @@
 # API de gimnasios
 
-Autor/a: Héctor Plaza García · 2º DAW · DWES · Proyecto 1
+Autor: Héctor Plaza García · 2º DAW · DWES · Proyecto 1
 
 ## Tema
 API para gestionar una cadena de gimnasios y sus clases dirigidas. El recurso principal es el gimnasio (`Gym`) y el secundario es la clase dirigida (`GymClass`).
@@ -37,4 +37,5 @@ La API queda en http://localhost:8080. Los datos de ejemplo se cargan al arranca
 - GET /api/v1/gyms/{id}/stats, calculado con Streams: número de clases, cuántas hay de cada nivel y total de plazas.
 
 ## Decisiones
+He elegido gimnasios porque entreno a diario y es un tema que conozco bien, así que me resultaba fácil pensar qué campos y reglas tenían sentido.
 He puesto el límite de plazas entre 1 y 50 porque una clase dirigida con más gente no tiene mucho sentido en una sala normal. El nombre del gimnasio lo compruebo sin distinguir mayúsculas para que no se cuele "gimnasio centro" si ya existe "Gimnasio Centro". Para el resumen de stats he creado un DTO aparte (`GymStatsResponse`) y he usado un `TreeMap` para que los niveles salgan siempre en el mismo orden. El gimnasio 5 de los datos de ejemplo no tiene clases a propósito, para poder probar el borrado con 204.

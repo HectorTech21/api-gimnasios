@@ -1,0 +1,17 @@
+meta {
+  name: 15c PATCH class spots 400
+  type: http
+  seq: 38
+}
+
+patch {
+  url: http://localhost:8080/api/v1/classes/2/spots
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "spots": 60
+  }
+}

@@ -1,0 +1,17 @@
+meta {
+  name: 15b PATCH class spots no existe 404
+  type: http
+  seq: 37
+}
+
+patch {
+  url: http://localhost:8080/api/v1/classes/999/spots
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "spots": 20
+  }
+}

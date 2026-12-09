@@ -2,6 +2,7 @@ package com.joyfe.gyms.service;
 
 import com.joyfe.gyms.dto.GymClassRequest;
 import com.joyfe.gyms.dto.GymClassResponse;
+import com.joyfe.gyms.dto.SpotsChange;
 import com.joyfe.gyms.exception.GymClassNotFoundException;
 import com.joyfe.gyms.exception.GymNotFoundException;
 import com.joyfe.gyms.exception.InvalidSpotsException;
@@ -59,6 +60,15 @@ public class GymClassService {
         checkSpots(request.spots());
         GymClass saved = gymClassRepository.save(gymClassMapper.toEntity(id, request));
         return gymClassMapper.toResponse(saved, gym);
+    }
+
+    // PATCH: solo cambia las plazas, con la misma regla de 1 a 50
+    public GymClassResponse changeSpots(Long id, SpotsChange change) {
+        GymClass gymClass = getGymClass(id);
+        checkSpots(change.spots());
+        GymClass updated = new GymClass(gymClass.id(), gymClass.name(), change.spots(), gymClass.date(),
+                gymClass.level(), gymClass.gymId());
+        return toResponse(gymClassRepository.save(updated));
     }
 
     public void delete(Long id) {

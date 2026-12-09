@@ -2,12 +2,14 @@ package com.joyfe.gyms.controller;
 
 import com.joyfe.gyms.dto.GymClassRequest;
 import com.joyfe.gyms.dto.GymClassResponse;
+import com.joyfe.gyms.dto.SpotsChange;
 import com.joyfe.gyms.model.Level;
 import com.joyfe.gyms.service.GymClassService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -56,6 +58,12 @@ public class GymClassController {
     @PutMapping("/{id}")
     public GymClassResponse replace(@PathVariable Long id, @RequestBody GymClassRequest request) {
         return gymClassService.replace(id, request);
+    }
+
+    // PATCH /api/v1/classes/1/spots  {"spots": 20}
+    @PatchMapping("/{id}/spots")
+    public GymClassResponse changeSpots(@PathVariable Long id, @RequestBody SpotsChange change) {
+        return gymClassService.changeSpots(id, change);
     }
 
     @DeleteMapping("/{id}")

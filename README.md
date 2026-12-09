@@ -25,16 +25,21 @@ La API queda en http://localhost:8080. Los datos de ejemplo se cargan al arranca
 | DELETE | /api/v1/classes/{id} | Borra una clase | 204 · 404 |
 | PUT | /api/v1/classes/{id} | Reemplaza todos los datos de una clase (ampliación) | 200 · 404 si no existe la clase o el gimnasio · 400 si las plazas no están entre 1 y 50 |
 | GET | /api/v1/gyms/{id}/stats | Resumen del gimnasio: nº de clases, clases por nivel y total de plazas (ampliación) | 200 · 404 |
+| PATCH | /api/v1/gyms/{id}/capacity | Cambia solo el aforo: `{"capacity": 150}` (ampliación) | 200 · 404 · 400 si el aforo no es mayor que 0 |
+| PATCH | /api/v1/gyms/{id}/open24h | Cambia solo si abre 24 horas: `{"open24h": true}` (ampliación) | 200 · 404 |
+| PATCH | /api/v1/classes/{id}/spots | Cambia solo las plazas de una clase: `{"spots": 20}` (ampliación) | 200 · 404 · 400 si las plazas no están entre 1 y 50 |
 
 ## Reglas de negocio
 - 409 cuando se crea o se modifica un gimnasio con un nombre que ya tiene otro gimnasio (sin distinguir mayúsculas y minúsculas).
 - 409 cuando se intenta borrar un gimnasio que todavía tiene clases.
-- 400 cuando se crea o se modifica una clase con un número de plazas (`spots`) que no está entre 1 y 50.
+- 400 cuando se crea o se modifica una clase con un número de plazas (`spots`) que no está entre 1 y 50 (también en el PATCH de plazas).
+- 400 cuando se cambia el aforo de un gimnasio con PATCH a un valor que no es mayor que 0.
 
 ## Ampliaciones hechas
 - PUT /api/v1/classes/{id}, con sus 404 y su 400.
 - Dos filtros opcionales combinados en GET /api/v1/classes: `?level=...&gymId=...`, que funcionan por separado y juntos.
 - GET /api/v1/gyms/{id}/stats, calculado con Streams: número de clases, cuántas hay de cada nivel y total de plazas.
+- Tres PATCH que cambian un solo campo: el aforo y la apertura 24 h de un gimnasio y las plazas de una clase, con sus 404 y 400.
 
 ## Decisiones
 He elegido gimnasios porque entreno a diario y es un tema que conozco bien, así que me resultaba fácil pensar qué campos y reglas tenían sentido.

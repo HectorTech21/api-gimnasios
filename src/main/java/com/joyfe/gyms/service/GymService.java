@@ -1,12 +1,15 @@
 package com.joyfe.gyms.service;
 
+import com.joyfe.gyms.dto.CapacityChange;
 import com.joyfe.gyms.dto.GymClassResponse;
 import com.joyfe.gyms.dto.GymRequest;
 import com.joyfe.gyms.dto.GymResponse;
 import com.joyfe.gyms.dto.GymStatsResponse;
+import com.joyfe.gyms.dto.Open24hChange;
 import com.joyfe.gyms.exception.GymAlreadyExistsException;
 import com.joyfe.gyms.exception.GymHasClassesException;
 import com.joyfe.gyms.exception.GymNotFoundException;
+import com.joyfe.gyms.exception.InvalidCapacityException;
 import com.joyfe.gyms.mapper.GymClassMapper;
 import com.joyfe.gyms.mapper.GymMapper;
 import com.joyfe.gyms.model.Gym;
@@ -68,6 +71,23 @@ public class GymService {
         checkNameIsFree(request.name(), id);
         Gym saved = gymRepository.save(gymMapper.toEntity(id, request));
         return gymMapper.toResponse(saved);
+    }
+
+    // PATCH: solo cambia el aforo, el resto de datos se mantiene
+    public GymResponse changeCapacity(Long id, CapacityChange change) {
+        Gym gym = getGym(id);
+        if (change.capacity() <= 0) {
+            throw new InvalidCapacityException(change.capacity());
+        }
+        Gym updated = new Gym(gym.id(), gym.name(), change.capacity(), gym.type(), gym.open24h());
+        return gymMapper.toResponse(gymRepository.save(updated));
+    }
+
+    // PATCH: solo cambia si abre 24 horas
+    public GymResponse changeOpen24h(Long id, Open24hChange change) {
+        Gym gym = getGym(id);
+        Gym updated = new Gym(gym.id(), gym.name(), gym.capacity(), gym.type(), change.open24h());
+        return gymMapper.toResponse(gymRepository.save(updated));
     }
 
     public void delete(Long id) {

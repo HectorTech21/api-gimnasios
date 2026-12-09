@@ -1,0 +1,17 @@
+meta {
+  name: 14 PATCH gym open24h 200
+  type: http
+  seq: 34
+}
+
+patch {
+  url: http://localhost:8080/api/v1/gyms/2/open24h
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "open24h": true
+  }
+}
